@@ -1,0 +1,392 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidShareToken(token) {
+      return token is string && token.size() >= 20 && token.size() <= 128 && token.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidSchool(school) {
+      return school is string && school in [
+        'traditional_vastu_shastra',
+        'classical_texts',
+        'modern_residential',
+        'regional_practices',
+        'contemporary_architectural'
+      ];
+    }
+
+    function isValidCategory(category) {
+      return category is string && category in [
+        'residential',
+        'multi_storey',
+        'commercial',
+        'hospitality',
+        'institutional'
+      ];
+    }
+
+    function isValidProjectStatus(status) {
+      return status is string && status in ['draft', 'in_review', 'analyzed', 'finalized'];
+    }
+
+    // Master Gate: verify parent project ownership for subcollections
+    function isProjectOwner(projectId) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/projects/$(projectId))
+        && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'defaultSchool', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'firmName', 'architectTitle',
+          'councilRegNumber', 'studioContactLine', 'whiteLabelPdf',
+          'defaultSchool', 'brandAccent', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('firmName' in data) || (data.firmName is string && data.firmName.size() <= 160))
+        && (!('architectTitle' in data) || (data.architectTitle is string && data.architectTitle.size() <= 100))
+        && (!('councilRegNumber' in data) || (data.councilRegNumber is string && data.councilRegNumber.size() <= 60))
+        && (!('studioContactLine' in data) || (data.studioContactLine is string && data.studioContactLine.size() <= 180))
+        && (!('whiteLabelPdf' in data) || data.whiteLabelPdf is bool)
+        && isValidSchool(data.defaultSchool)
+        && (!('brandAccent' in data) || (data.brandAccent is string && data.brandAccent.size() <= 32))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: VastuProject
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'category', 'propertyType',
+          'northAngleDeg', 'northConfirmed', 'vastuSchool', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'category', 'propertyType', 'location', 'clientName',
+          'plotAreaSqFt', 'builtUpAreaSqFt', 'floorCount', 'northAngleDeg',
+          'northConfirmed', 'vastuSchool', 'status',
+          'siteData', 'buildingData', 'landscapeData', 'floors',
+          'constraints', 'selectedRemedies', 'colourSelections', 'analysisSummary',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && isValidCategory(data.category)
+        && data.propertyType is string && data.propertyType.size() >= 1 && data.propertyType.size() <= 80
+        && (!('location' in data) || (data.location is string && data.location.size() <= 160))
+        && (!('clientName' in data) || (data.clientName is string && data.clientName.size() <= 120))
+        && (!('plotAreaSqFt' in data) || (data.plotAreaSqFt is number && data.plotAreaSqFt >= 0 && data.plotAreaSqFt <= 10000000))
+        && (!('builtUpAreaSqFt' in data) || (data.builtUpAreaSqFt is number && data.builtUpAreaSqFt >= 0 && data.builtUpAreaSqFt <= 10000000))
+        && (!('floorCount' in data) || (data.floorCount is number && data.floorCount >= 1 && data.floorCount <= 100))
+        && data.northAngleDeg is number && data.northAngleDeg >= -360 && data.northAngleDeg <= 360
+        && data.northConfirmed is bool
+        && isValidSchool(data.vastuSchool)
+        && isValidProjectStatus(data.status)
+        && (!('siteData' in data) || data.siteData is map)
+        && (!('buildingData' in data) || data.buildingData is map)
+        && (!('landscapeData' in data) || data.landscapeData is map)
+        && (!('floors' in data) || (data.floors is list && data.floors.size() <= 12 && (data.floors.size() == 0 || data.floors[0] is map)))
+        && (!('constraints' in data) || (data.constraints is list && data.constraints.size() <= 40 && (data.constraints.size() == 0 || data.constraints[0] is string)))
+        && (!('selectedRemedies' in data) || (data.selectedRemedies is list && data.selectedRemedies.size() <= 60 && (data.selectedRemedies.size() == 0 || data.selectedRemedies[0] is map)))
+        && (!('colourSelections' in data) || data.colourSelections is map)
+        && (!('analysisSummary' in data) || data.analysisSummary is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: ProjectRevision
+    function isValidRevision(data, projectId) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'label', 'overallScore', 'northAngleDeg', 'snapshot', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'projectId', 'label', 'summary', 'overallScore', 'northAngleDeg', 'snapshot', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 140
+        && (!('summary' in data) || (data.summary is string && data.summary.size() <= 500))
+        && data.overallScore is number && data.overallScore >= 0 && data.overallScore <= 100
+        && data.northAngleDeg is number && data.northAngleDeg >= -360 && data.northAngleDeg <= 360
+        && data.snapshot is map
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: ConsultantMessage
+    function isValidMessage(data, projectId) {
+      return data.keys().hasAll(['ownerId', 'projectId', 'role', 'content', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'projectId', 'role', 'content', 'actionsApplied', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.role is string && data.role in ['user', 'assistant']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 12000
+        && (!('actionsApplied' in data) || (data.actionsApplied is list && data.actionsApplied.size() <= 20 && (data.actionsApplied.size() == 0 || data.actionsApplied[0] is string)))
+        && data.createdAt is timestamp;
+    }
+
+    function isSharedReviewOwner(shareToken) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/sharedReviews/$(shareToken))
+        && get(/databases/$(database)/documents/sharedReviews/$(shareToken)).data.ownerId == request.auth.uid;
+    }
+
+    function isActiveSharedReview(shareToken) {
+      return exists(/databases/$(database)/documents/sharedReviews/$(shareToken))
+        && get(/databases/$(database)/documents/sharedReviews/$(shareToken)).data.status == 'active';
+    }
+
+    function isValidSharedReview(data, shareToken) {
+      return data.keys().hasAll([
+          'shareToken', 'ownerId', 'projectId', 'projectName',
+          'status', 'allowClientComments', 'northAngleDeg', 'overallScore', 'floors',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'shareToken', 'ownerId', 'projectId', 'projectName',
+          'propertyType', 'location', 'clientName', 'firmName', 'principalName',
+          'status', 'allowClientComments', 'northAngleDeg', 'overallScore',
+          'projectedScore', 'brahmasthanClearPct', 'floors', 'concernsSummary',
+          'createdAt', 'updatedAt'
+        ])
+        && data.shareToken is string && data.shareToken == shareToken && isValidShareToken(data.shareToken)
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.projectId is string && isValidId(data.projectId)
+        && data.projectName is string && data.projectName.size() >= 1 && data.projectName.size() <= 160
+        && (!('propertyType' in data) || (data.propertyType is string && data.propertyType.size() <= 80))
+        && (!('location' in data) || (data.location is string && data.location.size() <= 160))
+        && (!('clientName' in data) || (data.clientName is string && data.clientName.size() <= 120))
+        && (!('firmName' in data) || (data.firmName is string && data.firmName.size() <= 160))
+        && (!('principalName' in data) || (data.principalName is string && data.principalName.size() <= 120))
+        && data.status is string && data.status in ['active', 'revoked']
+        && data.allowClientComments is bool
+        && data.northAngleDeg is number && data.northAngleDeg >= -360 && data.northAngleDeg <= 360
+        && data.overallScore is number && data.overallScore >= 0 && data.overallScore <= 100
+        && (!('projectedScore' in data) || (data.projectedScore is number && data.projectedScore >= 0 && data.projectedScore <= 100))
+        && (!('brahmasthanClearPct' in data) || (data.brahmasthanClearPct is number && data.brahmasthanClearPct >= 0 && data.brahmasthanClearPct <= 100))
+        && data.floors is list && data.floors.size() <= 12 && (data.floors.size() == 0 || data.floors[0] is map)
+        && (!('concernsSummary' in data) || (data.concernsSummary is list && data.concernsSummary.size() <= 30 && (data.concernsSummary.size() == 0 || data.concernsSummary[0] is map)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSharedReviewComment(data, shareToken) {
+      return data.keys().hasAll([
+          'shareToken', 'authorName', 'authorRole', 'floorId',
+          'xPct', 'yPct', 'message', 'pinStatus', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'shareToken', 'authorName', 'authorRole', 'floorId',
+          'roomId', 'roomName', 'xPct', 'yPct', 'message', 'pinStatus', 'createdAt'
+        ])
+        && data.shareToken is string && data.shareToken == shareToken && isValidShareToken(data.shareToken)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+        && data.authorRole is string && data.authorRole in ['client', 'architect']
+        && data.floorId is string && data.floorId.size() >= 1 && data.floorId.size() <= 128
+        && (!('roomId' in data) || (data.roomId is string && data.roomId.size() <= 128))
+        && (!('roomName' in data) || (data.roomName is string && data.roomName.size() <= 120))
+        && data.xPct is number && data.xPct >= 0 && data.xPct <= 100
+        && data.yPct is number && data.yPct >= 0 && data.yPct <= 100
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 2000
+        && data.pinStatus is string && data.pinStatus in ['open', 'resolved']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStudioLibraryItem(data, userId) {
+      return data.keys().hasAll(['ownerId', 'itemKind', 'name', 'category', 'payload', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'itemKind', 'name', 'category', 'payload', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId == userId && isValidId(data.ownerId)
+        && data.itemKind is string && data.itemKind in ['furniture', 'block']
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.payload is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Users Collection (Strict Owner-Only PII Isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'firmName', 'architectTitle', 'councilRegNumber',
+          'studioContactLine', 'whiteLabelPdf', 'defaultSchool', 'brandAccent', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Subcollection: Owner-isolated Custom Furniture & Reusable CAD Block Library
+      match /studioLibrary/{itemId} {
+        allow get: if isValidId(userId) && isValidId(itemId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(itemId)
+          && isOwner(userId)
+          && isValidStudioLibraryItem(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(itemId)
+          && isOwner(userId)
+          && isValidStudioLibraryItem(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'category', 'payload', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(itemId) && isOwner(userId);
+      }
+    }
+
+    // Projects Collection
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(projectId)
+        && isVerifiedUser()
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId)
+        && isVerifiedUser()
+        && isValidProject(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Edit active project workspace (blocked if finalized)
+          (existing().status != 'finalized' && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'category', 'propertyType', 'location', 'clientName',
+            'plotAreaSqFt', 'builtUpAreaSqFt', 'floorCount', 'northAngleDeg',
+            'northConfirmed', 'vastuSchool', 'status',
+            'siteData', 'buildingData', 'landscapeData', 'floors',
+            'constraints', 'selectedRemedies', 'colourSelections', 'analysisSummary',
+            'updatedAt'
+          ])) ||
+          // Action: Reopen finalized project back to in_review
+          (existing().status == 'finalized' && incoming().status == 'in_review' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isValidId(projectId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+
+      // Subcollection: Project Revisions (Immutable snapshots, Master Gate enforced)
+      match /revisions/{revisionId} {
+        allow get: if isValidId(projectId) && isValidId(revisionId) && isProjectOwner(projectId);
+        allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid && resource.data.projectId == projectId;
+        allow create: if isValidId(projectId) && isValidId(revisionId)
+          && isVerifiedUser()
+          && isValidRevision(incoming(), projectId)
+          && incoming().createdAt == request.time
+          && isProjectOwner(projectId);
+        allow update: if false;
+        allow delete: if isValidId(projectId) && isValidId(revisionId) && isProjectOwner(projectId);
+      }
+
+      // Subcollection: AI Consultant Messages (Master Gate enforced)
+      match /messages/{messageId} {
+        allow get: if isValidId(projectId) && isValidId(messageId) && isProjectOwner(projectId);
+        allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid && resource.data.projectId == projectId;
+        allow create: if isValidId(projectId) && isValidId(messageId)
+          && isVerifiedUser()
+          && isValidMessage(incoming(), projectId)
+          && incoming().createdAt == request.time
+          && isProjectOwner(projectId);
+        allow update: if false;
+        allow delete: if isValidId(projectId) && isValidId(messageId) && isProjectOwner(projectId);
+      }
+    }
+
+    // Shared Client Review Links (Secret-token lookup, zero user PII)
+    match /sharedReviews/{shareToken} {
+      allow get: if isValidShareToken(shareToken)
+        && (existing().status == 'active' || (isVerifiedUser() && existing().ownerId == request.auth.uid));
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidShareToken(shareToken)
+        && isVerifiedUser()
+        && isValidSharedReview(incoming(), shareToken)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isProjectOwner(incoming().projectId);
+      allow update: if isValidShareToken(shareToken)
+        && isVerifiedUser()
+        && isValidSharedReview(incoming(), shareToken)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().projectId == existing().projectId
+        && incoming().shareToken == existing().shareToken
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'allowClientComments', 'floors', 'concernsSummary',
+          'overallScore', 'projectedScore', 'brahmasthanClearPct', 'northAngleDeg',
+          'clientName', 'firmName', 'principalName', 'updatedAt'
+        ]);
+      allow delete: if isValidShareToken(shareToken) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+
+      // Subcollection: Pinned Spatial Comments
+      match /comments/{commentId} {
+        allow get: if isValidShareToken(shareToken)
+          && isValidId(commentId)
+          && (isActiveSharedReview(shareToken) || isSharedReviewOwner(shareToken));
+        allow list: if isValidShareToken(shareToken)
+          && resource.data.shareToken == shareToken
+          && (isActiveSharedReview(shareToken) || isSharedReviewOwner(shareToken));
+        allow create: if isValidShareToken(shareToken)
+          && isValidId(commentId)
+          && isValidSharedReviewComment(incoming(), shareToken)
+          && incoming().createdAt == request.time
+          && (
+            (isActiveSharedReview(shareToken)
+              && get(/databases/$(database)/documents/sharedReviews/$(shareToken)).data.allowClientComments == true
+              && incoming().authorRole == 'client'
+              && incoming().pinStatus == 'open')
+            || (isSharedReviewOwner(shareToken) && incoming().authorRole == 'architect')
+          );
+        allow update: if isValidShareToken(shareToken)
+          && isValidId(commentId)
+          && isSharedReviewOwner(shareToken)
+          && isValidSharedReviewComment(incoming(), shareToken)
+          && incoming().shareToken == existing().shareToken
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['pinStatus']);
+        allow delete: if isValidShareToken(shareToken) && isValidId(commentId) && isSharedReviewOwner(shareToken);
+      }
+    }
+  }
+}

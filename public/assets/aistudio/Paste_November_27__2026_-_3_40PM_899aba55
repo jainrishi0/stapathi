@@ -1,0 +1,1323 @@
+# MASTER BUILD PROMPT — WORLD'S MOST ADVANCED AI VASTU CONSULTANCY & ARCHITECTURAL PLANNING PLATFORM
+
+## 1. PROJECT VISION
+
+Design and develop a world-class, fully functional AI-powered Vastu consultancy platform, available as both a premium web application and a responsive mobile application.
+
+The platform must combine:
+
+- Traditional Vastu Shastra knowledge.
+- Modern architectural planning.
+- Interior design and space planning.
+- Landscape architecture.
+- Building and multi-storey planning.
+- Furniture layout generation.
+- Directional and geographical analysis.
+- AI-powered drawing interpretation.
+- Vastu defect detection.
+- Intelligent remedies and design alternatives.
+- Vastu colour, material and element recommendations.
+- Automated Vastu reports and visual charts.
+
+The ambition is to create the most comprehensive Vastu AI platform possible, capable of performing the work of an expert Vastu consultant, architect, interior designer and spatial planning specialist.
+
+This must not be a basic chatbot that answers generic Vastu questions. It must be a genuine spatial intelligence platform that can understand architectural drawings, perform geometric analysis, generate layouts, evaluate design alternatives and create professional deliverables.
+
+**The application must have a powerful central AI brain that controls and coordinates all its specialised modules.**
+
+---
+
+# 2. CENTRAL AI BRAIN — THE CORE OF THE ENTIRE APPLICATION
+
+Create a central intelligence system called the Vastu Intelligence Engine.
+
+This is the most important component of the entire platform.
+
+It should coordinate every module rather than operating as a collection of disconnected AI features.
+
+### Core intelligence capabilities
+
+1. Understand natural-language instructions.
+2. Understand architectural terminology and construction drawings.
+3. Interpret uploaded floor plans and identify their spaces.
+4. Understand north, south, east, west and intermediate directions.
+5. Identify the Brahmasthan and directional zones.
+6. Analyse rooms, furniture, circulation and spatial relationships.
+7. Understand traditional Vastu principles and their variations.
+8. Identify potential Vastu concerns.
+9. Explain why something is considered a concern.
+10. Generate three different practical solutions for each identified concern.
+11. Generate furniture layouts according to Vastu.
+12. Suggest alternative room arrangements.
+13. Generate Vastu-compliant colour palettes.
+14. Generate architectural and interior design recommendations.
+15. Learn from user corrections within the project.
+16. Compare multiple design options.
+17. Generate complete reports.
+
+### Central AI reasoning workflow
+
+Every request should follow this process:
+
+**Understand → Interpret → Analyse → Validate → Generate → Compare → Explain → Refine**
+
+For example:
+
+User instruction:
+
+"My kitchen is currently in the southwest. I cannot move it. Suggest the best possible solution."
+
+The AI should:
+
+- Understand the actual kitchen location from the uploaded plan.
+- Determine its directional zone.
+- Identify the relevant Vastu principles.
+- Understand which architectural elements cannot be changed.
+- Identify feasible modifications.
+- Generate three different remedy approaches.
+- Explain their advantages, limitations and implementation costs.
+- Generate visual alternatives if applicable.
+- Update the Vastu analysis after the user selects a solution.
+
+It must never simply repeat generic remedies.
+
+### AI correction and learning
+
+The user must be able to challenge the AI.
+
+For example:
+
+- "You identified the kitchen incorrectly."
+- "This is actually the northwest."
+- "Do not move this wall."
+- "The entrance is on the eastern side."
+- "Generate another solution."
+- "I don't like this furniture arrangement."
+- "Follow this particular Vastu school instead."
+
+The AI must re-examine the drawing, update its spatial understanding and regenerate the affected analysis.
+
+Maintain project-specific context, decisions, constraints and previous revisions.
+
+Never silently override a user-confirmed architectural fact.
+
+---
+
+# 3. COMPLETE VASTU KNOWLEDGE SYSTEM
+
+Create a comprehensive and structured Vastu knowledge database.
+
+It should cover:
+
+### A. Foundational Vastu
+
+- Panchabhutas (five elements).
+- Vastu Purusha Mandala.
+- 8 directions and 16 directional zones.
+- 32 entrance positions where supported by the selected tradition.
+- Brahmasthan.
+- Dikpalas.
+- Vastu Pada.
+- Directional energies.
+- Site selection.
+- Plot geometry.
+- Plot slopes.
+- Ground levels.
+- Water placement.
+- Natural lighting.
+- Ventilation.
+- Open and closed spaces.
+- Building proportions.
+- Orientation and solar movement.
+
+### B. Vastu schools and traditions
+
+Support different recognised approaches and allow the user to select a preferred framework.
+
+Include configurable knowledge profiles for:
+
+- Traditional Vastu Shastra.
+- Classical Vastu texts.
+- Modern residential Vastu consultancy.
+- Regional Vastu practices.
+- Contemporary architectural interpretations.
+
+Do not mix contradictory rules without identifying their source. Maintain references, confidence levels and differences between traditions.
+
+### C. Directional analysis
+
+Create detailed analysis for:
+
+- North.
+- Northeast.
+- East.
+- Southeast.
+- South.
+- Southwest.
+- West.
+- Northwest.
+- North-northeast.
+- East-northeast.
+- East-southeast.
+- South-southeast.
+- South-southwest.
+- West-southwest.
+- West-northwest.
+- North-northwest.
+
+Generate an interactive 8-direction and 16-direction Vastu compass.
+
+---
+
+# 4. COMPLETE PROPERTY AND BUILDING VASTU MODULE
+
+The application must analyse practically every type of property.
+
+## A. Residential Vastu
+
+- Studio apartments.
+- 1 RK.
+- 1 BHK.
+- 2 BHK.
+- 3 BHK.
+- 4 BHK.
+- Luxury apartments.
+- Penthouses.
+- Duplex apartments.
+- Triplex apartments.
+- Independent houses.
+- Standalone villas.
+- Farmhouses.
+- Bungalows.
+- Row houses.
+- Townhouses.
+- Multi-generational homes.
+
+## B. Multi-storey building Vastu
+
+Analyse buildings with multiple floors.
+
+Features:
+
+- Independent floor analysis.
+- Overall building analysis.
+- Ground-floor analysis.
+- First-floor analysis.
+- Second-floor analysis.
+- Basement analysis.
+- Terrace analysis.
+- Staircase placement.
+- Lift placement.
+- Common circulation.
+- Vertical shafts.
+- Plumbing shafts.
+- Electrical rooms.
+- Water tanks.
+- Overhead tanks.
+- Underground water tanks.
+- Building entrance.
+- Main gate.
+- Compound wall.
+- Parking.
+- Balconies.
+- Building massing.
+
+The AI must understand how one floor relates to another.
+
+For example, it must not evaluate a staircase as an isolated object without considering its vertical continuation and overall building position.
+
+## C. Commercial Vastu
+
+- Corporate offices.
+- IT offices.
+- Coworking spaces.
+- Retail stores.
+- Shopping centres.
+- Showrooms.
+- Banks.
+- Clinics.
+- Hospitals.
+- Educational institutions.
+- Coaching centres.
+- Studios.
+- Salons.
+- Spas.
+- Gyms.
+- Warehouses.
+- Factories.
+- Industrial buildings.
+
+## D. Hospitality Vastu
+
+Create a specialised hospitality module covering:
+
+- Hotels.
+- Luxury hotels.
+- Resorts.
+- Boutique hotels.
+- Motels.
+- Guest houses.
+- Restaurants.
+- Fine-dining restaurants.
+- Cafes.
+- Bars.
+- Banquet halls.
+- Wedding venues.
+- Food courts.
+- Cloud kitchens.
+- Commercial kitchens.
+- Hotel kitchens.
+- Restaurant back-of-house planning.
+
+## E. Institutional and special buildings
+
+- Schools.
+- Colleges.
+- Universities.
+- Libraries.
+- Religious buildings.
+- Community centres.
+- Convention centres.
+- Government buildings.
+- Multipurpose buildings.
+
+---
+
+# 5. ROOM-BY-ROOM AND SPACE-BY-SPACE VASTU ANALYSIS
+
+This module must provide extremely detailed analysis for every individual room and architectural space.
+
+### Residential spaces
+
+- Main entrance.
+- Foyer.
+- Living room.
+- Drawing room.
+- Family lounge.
+- Dining room.
+- Kitchen.
+- Pantry.
+- Utility room.
+- Master bedroom.
+- Guest bedroom.
+- Children's bedroom.
+- Study room.
+- Home office.
+- Pooja room.
+- Dressing room.
+- Walk-in wardrobe.
+- Attached bathroom.
+- Common bathroom.
+- Powder room.
+- Laundry room.
+- Store room.
+- Staircase.
+- Lift.
+- Balcony.
+- Terrace.
+- Courtyard.
+- Basement.
+- Garage.
+- Servant room.
+
+### Commercial and specialised spaces
+
+- Reception.
+- Waiting area.
+- Conference room.
+- Boardroom.
+- Director's cabin.
+- Employee workstations.
+- Server room.
+- Electrical room.
+- Security room.
+- Pantry.
+- Storage.
+- Staff room.
+- Changing room.
+- Commercial kitchen.
+- Dry storage.
+- Cold storage.
+- Vegetable preparation.
+- Meat preparation.
+- Washing area.
+- Cooking line.
+- Tandoor area.
+- Bakery.
+- Dishwashing.
+- Service counter.
+- Restaurant seating.
+- Private dining.
+- Bar.
+- Cash counter.
+
+### Each room analysis should include
+
+1. Ideal directional placement according to the selected Vastu framework.
+2. Actual directional placement.
+3. Door position.
+4. Window position.
+5. Furniture arrangement.
+6. Furniture orientation.
+7. Bed orientation.
+8. Cooking direction.
+9. Appliance placement.
+10. Storage placement.
+11. Colour recommendations.
+12. Material recommendations.
+13. Lighting recommendations.
+14. Element balance.
+15. Brahmasthan relationship.
+16. Circulation and movement.
+17. Vastu concerns.
+18. Severity and explanation.
+19. Three practical remedies.
+20. Recommended final arrangement.
+
+---
+
+# 6. LANDSCAPE AND OUTDOOR VASTU
+
+Create an independent landscape Vastu intelligence module.
+
+Analyse:
+
+- Front gardens.
+- Back gardens.
+- Side gardens.
+- Courtyards.
+- Central courtyards.
+- Terraces.
+- Balconies.
+- Rooftop gardens.
+- Swimming pools.
+- Water bodies.
+- Fountains.
+- Waterfalls.
+- Ponds.
+- Borewells.
+- Underground water tanks.
+- Overhead water tanks.
+- Trees.
+- Shrubs.
+- Flower beds.
+- Vegetable gardens.
+- Kitchen gardens.
+- Pathways.
+- Driveways.
+- Compound walls.
+- Main gates.
+- Outdoor seating.
+- Pergolas.
+- Gazebos.
+- Outdoor kitchens.
+- Landscape lighting.
+- Sculptures.
+- Rock gardens.
+- Retaining walls.
+- Site slopes.
+
+### Plant-specific recommendations
+
+Create a plant database with:
+
+- Plant name.
+- Common name.
+- Botanical name.
+- Plant type.
+- Size.
+- Root behaviour.
+- Growth requirements.
+- Sunlight requirements.
+- Suitable locations.
+- Traditional Vastu associations.
+- Maintenance requirements.
+
+Do not recommend a plant purely because of its Vastu association if its real growing conditions are unsuitable.
+
+---
+
+# 7. ARCHITECTURAL DRAWING UPLOAD AND INTELLIGENT PLAN RECOGNITION
+
+This is one of the most important features.
+
+The user must be able to upload actual architectural drawings instead of manually entering every room and dimension.
+
+### Supported formats
+
+- DWG.
+- DXF.
+- SVG.
+- PDF.
+- PNG.
+- JPG.
+- JPEG.
+
+Prioritise proper DWG, DXF and SVG handling.
+
+For native DWG files, implement a reliable backend conversion pipeline using a compatible CAD conversion engine. Do not pretend to analyse an unsupported DWG file. If conversion is unavailable, clearly request DXF or another supported export.
+
+### Drawing upload interface
+
+Create a professional CAD-style workspace.
+
+Allow the user to:
+
+- Upload floor plans.
+- Upload multiple floor plans.
+- Upload site plans.
+- Upload furniture layouts.
+- Upload elevation drawings.
+- Upload sections.
+- Upload landscape plans.
+- Upload plumbing plans.
+- Upload electrical layouts.
+
+### Automatic drawing recognition
+
+After uploading, the AI should:
+
+1. Read the drawing.
+2. Detect the drawing boundary.
+3. Identify the north direction marker.
+4. Identify the north arrow.
+5. Determine drawing orientation.
+6. Read dimensions and scale where possible.
+7. Identify external walls.
+8. Identify internal partitions.
+9. Identify doors and windows.
+10. Detect room boundaries.
+11. Recognise room names and annotations.
+12. Identify stairs and lifts.
+13. Detect furniture blocks.
+14. Identify plumbing fixtures.
+15. Identify kitchens and bathrooms.
+16. Identify the plot boundary.
+17. Calculate the centre of the building.
+18. Calculate the Brahmasthan.
+19. Divide the drawing into 8 and 16 directional zones.
+20. Map every room and furniture element to its respective directional zone.
+
+### North direction functionality
+
+Allow the user to:
+
+- Automatically detect the north arrow.
+- Manually set north.
+- Rotate the drawing.
+- Correct the compass orientation.
+- Lock the confirmed orientation.
+
+If north cannot be reliably identified, ask the user instead of guessing.
+
+The drawing should be analysed using its actual geographical orientation, not the screen's top edge.
+
+### Interactive plan viewer
+
+Build a proper architectural drawing viewer with:
+
+- Zoom.
+- Pan.
+- Rotate.
+- Layer visibility.
+- Room selection.
+- Direction overlays.
+- Measurement tools.
+- Grid.
+- Dimension labels.
+- Room boundary highlighting.
+- Directional zoning.
+- Brahmasthan overlay.
+- Defect markers.
+- Furniture placement.
+
+The user should be able to select a room directly on the drawing and ask the AI questions about it.
+
+---
+
+# 8. AUTOMATIC VASTU ANALYSIS ENGINE
+
+Once a plan has been uploaded and verified, automatically generate a complete analysis.
+
+### Analysis sequence
+
+**Stage 1 — Site analysis**
+
+- Plot orientation.
+- Plot shape.
+- Road location.
+- Main gate.
+- Site slope.
+- Surroundings.
+- Water bodies.
+- Open spaces.
+- Building placement.
+
+**Stage 2 — Building analysis**
+
+- Building orientation.
+- Building centre.
+- Brahmasthan.
+- Directional zones.
+- Entrances.
+- Floor arrangement.
+- Staircase and lift.
+- Vertical circulation.
+
+**Stage 3 — Room analysis**
+
+Analyse every room individually.
+
+**Stage 4 — Furniture analysis**
+
+Analyse furniture position and orientation.
+
+**Stage 5 — Element analysis**
+
+Analyse traditional associations with earth, water, fire, air and space.
+
+**Stage 6 — Colour and material analysis**
+
+Evaluate finishes, colours, textures and material associations.
+
+**Stage 7 — Overall Vastu assessment**
+
+Generate a complete property assessment.
+
+### Vastu scoring system
+
+Create a transparent scoring framework.
+
+Provide:
+
+- Overall Vastu assessment.
+- Site score.
+- Building score.
+- Room-wise score.
+- Direction-wise score.
+- Furniture score.
+- Element balance score.
+- Colour score.
+- Landscape score.
+- Individual defect severity.
+
+Clearly explain how each score is calculated.
+
+Do not present a score as a scientifically validated measurement or a guarantee of outcomes.
+
+---
+
+# 9. THREE-OPTION VASTU REMEDY GENERATOR
+
+Every identified concern must generate three different solution options.
+
+This is mandatory.
+
+### Option 1 — Minimal intervention
+
+- No major construction.
+- Furniture rearrangement.
+- Colour changes.
+- Decorative elements.
+- Lighting modifications.
+- Removable screens.
+- Minor adjustments.
+
+### Option 2 — Moderate intervention
+
+- Cabinet modifications.
+- Partition changes.
+- Door adjustments where feasible.
+- Furniture redesign.
+- Material changes.
+- Interior alterations.
+- Functional improvements.
+
+### Option 3 — Comprehensive intervention
+
+- Architectural layout modifications.
+- Room relocation where feasible.
+- Partition restructuring.
+- Plumbing or electrical modifications where justified.
+- Complete furniture replanning.
+- Landscape redesign.
+
+Each option must include:
+
+- Description.
+- Reasoning.
+- Directional relevance.
+- Implementation steps.
+- Cost category.
+- Difficulty.
+- Construction requirements.
+- Advantages.
+- Limitations.
+- Expected design improvement.
+- Before-and-after comparison.
+
+Allow users to combine remedies from different options.
+
+The AI should recommend the most practical solution, not automatically the most expensive one.
+
+### Special remedy library
+
+Include:
+
+- Colour-based remedies.
+- Material-based remedies.
+- Lighting-based remedies.
+- Furniture-based remedies.
+- Storage-based remedies.
+- Partition-based remedies.
+- Plant-based remedies.
+- Water-element remedies.
+- Decorative remedies.
+- Symbolic traditional remedies.
+- Architectural remedies.
+- Landscape remedies.
+
+Every remedy should identify whether it is a traditional prescription, a contemporary interpretation or a practical design recommendation.
+
+---
+
+# 10. AI VASTU FURNITURE PLANNING ENGINE
+
+This must be a fully functional furniture layout generator.
+
+The AI should generate actual furniture layouts based on the uploaded architectural plan.
+
+It must consider both Vastu preferences and real-world ergonomics.
+
+### Furniture planning capabilities
+
+- Bed placement.
+- Wardrobe placement.
+- Bedside tables.
+- Dressing tables.
+- Study tables.
+- Workstations.
+- Sofas.
+- TV units.
+- Dining tables.
+- Kitchen counters.
+- Kitchen islands.
+- Storage units.
+- Crockery units.
+- Pooja units.
+- Bookshelves.
+- Shoe racks.
+- Reception desks.
+- Office workstations.
+- Restaurant tables.
+- Restaurant booths.
+- Commercial kitchen equipment.
+
+### Room-specific planning
+
+For bedrooms:
+
+- Bed direction.
+- Headboard orientation.
+- Bedside table positioning.
+- Wardrobe location.
+- Dressing mirror.
+- Study table.
+- Circulation.
+- Window relationships.
+
+For kitchens:
+
+- Cooking platform.
+- Hob placement.
+- Sink placement.
+- Refrigerator.
+- Oven.
+- Microwave.
+- Chimney.
+- Kitchen island.
+- Storage.
+- Preparation counters.
+
+For living rooms:
+
+- Sofa arrangement.
+- TV position.
+- Seating orientation.
+- Coffee table.
+- Display units.
+- Storage.
+
+### Generate three furniture alternatives
+
+For each room:
+
+1. Vastu-priority layout.
+2. Balanced Vastu and ergonomics layout.
+3. Maximum functionality layout.
+
+Every alternative must be a real, measurable furniture layout, not just a textual suggestion.
+
+### CAD output
+
+Generate:
+
+- 2D furniture layouts.
+- Dimensioned furniture plans.
+- Furniture schedules.
+- Room-wise layouts.
+- Annotated drawings.
+- SVG exports.
+- DXF exports where supported.
+- PDF drawings.
+
+Never move walls or alter room dimensions without explicit approval.
+
+Respect door swings, windows, columns, circulation widths and existing fixed elements.
+
+---
+
+# 11. VASTU COLOUR AND MATERIAL INTELLIGENCE
+
+Build a complete Vastu colour consultation module.
+
+### Features
+
+- Direction-specific colour recommendations.
+- Room-specific colour recommendations.
+- Element-based colours.
+- Bedroom colour palettes.
+- Kitchen colour palettes.
+- Living room palettes.
+- Bathroom palettes.
+- Office palettes.
+- Restaurant palettes.
+- Commercial palettes.
+- Exterior colour recommendations.
+- Landscape colour recommendations.
+
+For every palette, provide:
+
+- Colour name.
+- HEX code.
+- RGB value.
+- Direction.
+- Room suitability.
+- Associated element.
+- Traditional Vastu rationale.
+- Design rationale.
+- Suggested combinations.
+
+### Visual colour studio
+
+Generate real visual colour palettes and material boards.
+
+Allow users to:
+
+- Select a room.
+- Preview colour combinations.
+- Apply colours to walls.
+- Preview furniture finishes.
+- Compare alternatives.
+- Generate moodboards.
+- Export a finish schedule.
+
+Also analyse actual materials:
+
+- Wood.
+- Natural stone.
+- Marble.
+- Granite.
+- Ceramic.
+- Porcelain.
+- Glass.
+- Metal.
+- Paint.
+- Wallpaper.
+- Textiles.
+- Natural finishes.
+
+---
+
+# 12. ADVANCED VASTU VISUALISATION
+
+Create a powerful visualisation environment.
+
+### Visual tools
+
+1. Interactive 8-direction compass.
+2. 16-direction compass.
+3. Vastu Purusha Mandala.
+4. Brahmasthan diagram.
+5. Five-element diagram.
+6. Directional zoning overlay.
+7. Room-wise analysis overlays.
+8. Defect heatmaps.
+9. Remedy comparison overlays.
+10. Furniture arrangement visualisations.
+11. Colour mapping.
+12. Site analysis diagrams.
+13. Floor-wise analysis diagrams.
+14. Landscape zoning diagrams.
+
+### Before-and-after comparison
+
+Allow the user to compare:
+
+- Original architectural plan.
+- Original Vastu analysis.
+- Proposed layout.
+- Modified Vastu analysis.
+- Selected final layout.
+
+Use side-by-side comparison and overlay modes.
+
+---
+
+# 13. PROFESSIONAL VASTU REPORT GENERATOR
+
+Generate a complete professional consultancy report automatically after analysis.
+
+The report should contain:
+
+1. Project information.
+2. Property details.
+3. Drawing information.
+4. North orientation.
+5. Site analysis.
+6. Building analysis.
+7. Directional analysis.
+8. Brahmasthan analysis.
+9. Room-by-room analysis.
+10. Furniture analysis.
+11. Colour recommendations.
+12. Material recommendations.
+13. Landscape analysis.
+14. Identified concerns.
+15. Severity classification.
+16. Three remedies per concern.
+17. Recommended solution.
+18. Proposed furniture layouts.
+19. Before-and-after diagrams.
+20. Overall assessment.
+21. Final recommendations.
+22. Sources and Vastu framework used.
+23. Limitations and assumptions.
+
+### Report formats
+
+- PDF.
+- Printable report.
+- Professional presentation.
+- Annotated architectural drawing.
+- Excel assessment sheet.
+- Visual Vastu charts.
+
+Reports must look like premium professional consultancy documents, not AI-generated generic text.
+
+---
+
+# 14. ADVANCED CHAT WITH THE VASTU AI
+
+Create a dedicated conversational AI workspace.
+
+The AI should have access to the current project's:
+
+- Architectural drawings.
+- Room information.
+- Directional analysis.
+- Vastu assessment.
+- Identified defects.
+- Remedy options.
+- Furniture layouts.
+- User preferences.
+- Previous instructions.
+
+Example commands:
+
+- "Analyse my entire house."
+- "Show me all the Vastu defects."
+- "Why is this room considered unsuitable?"
+- "Give me three ways to improve this."
+- "Do not change the walls."
+- "Create three furniture layouts."
+- "Move the bed to the most suitable position."
+- "Generate a new kitchen layout."
+- "Show me all the northeast-related concerns."
+- "Compare these two options."
+- "Generate a complete Vastu report."
+- "Create a Vastu colour palette."
+- "Optimise my restaurant layout."
+- "Analyse my landscape."
+- "Make this plan more practical without changing the existing structure."
+
+The AI must be capable of taking actions, not merely describing what the user should do.
+
+---
+
+# 15. SMART PROJECT MANAGEMENT
+
+Every property should have its own project workspace.
+
+Allow users to create projects with:
+
+- Project name.
+- Project type.
+- Location.
+- Plot area.
+- Built-up area.
+- Floor count.
+- Orientation.
+- Client details.
+- Architectural drawings.
+- Vastu preferences.
+- Design constraints.
+- Analysis history.
+- Selected remedies.
+- Final reports.
+
+Support multiple projects simultaneously.
+
+Save every project and its revisions.
+
+Include version history, undo, redo, restore and compare functionality.
+
+---
+
+# 16. APPLICATION DESIGN AND USER EXPERIENCE
+
+The application must look like an expensive, premium architectural intelligence platform.
+
+Do not make it look like a generic astrology website, horoscope app or ordinary AI chatbot.
+
+### Design direction
+
+Inspired by the interface quality of:
+
+- Apple.
+- Autodesk.
+- Notion.
+- Linear.
+- Professional CAD applications.
+- Premium architectural software.
+
+### Visual language
+
+- Minimalist.
+- Premium.
+- Architectural.
+- Modern.
+- Sophisticated.
+- Precise.
+- Professional.
+- Excellent typography.
+- Beautiful spatial diagrams.
+- Refined animations.
+- High-quality charts.
+
+Use an elegant neutral interface with restrained deep forest green, warm ivory, charcoal and subtle brass accents.
+
+Use glass effects sparingly.
+
+Avoid excessive gradients, excessive gold, cluttered dashboards and decorative religious imagery.
+
+### Main navigation
+
+Create the following navigation structure:
+
+1. Dashboard.
+2. New Vastu Project.
+3. Drawing Studio.
+4. Site Vastu.
+5. Building Vastu.
+6. Room Vastu.
+7. Furniture Planner.
+8. Landscape Vastu.
+9. Commercial Vastu.
+10. Hospitality Vastu.
+11. Colour Studio.
+12. Remedy Centre.
+13. AI Vastu Consultant.
+14. Reports.
+15. Knowledge Library.
+16. Settings.
+
+### Dashboard
+
+Display:
+
+- Active projects.
+- Recent analyses.
+- Pending drawing reviews.
+- Vastu assessment summaries.
+- Recently generated layouts.
+- Saved remedies.
+- Recent reports.
+
+---
+
+# 17. TECHNICAL ARCHITECTURE — MAKE IT ACTUALLY WORK
+
+This application must have real functionality.
+
+Do not create a static prototype where buttons are decorative and analysis results are hardcoded.
+
+### AI architecture
+
+Use Gemini models through Google AI Studio and an appropriately configured backend.
+
+Create a central orchestration service that coordinates specialised agents:
+
+1. Vastu Knowledge Agent.
+2. Drawing Recognition Agent.
+3. Spatial Geometry Agent.
+4. Direction Analysis Agent.
+5. Room Classification Agent.
+6. Building Analysis Agent.
+7. Landscape Agent.
+8. Furniture Planning Agent.
+9. Colour and Material Agent.
+10. Remedy Generation Agent.
+11. Report Generation Agent.
+12. Validation Agent.
+
+All agents must communicate through the central Vastu Intelligence Engine.
+
+Use structured outputs and validated schemas.
+
+### Drawing engine
+
+Implement actual geometric processing.
+
+The application must be able to:
+
+- Parse SVG geometry.
+- Process DXF entities.
+- Convert supported DWG files.
+- Extract room boundaries.
+- Identify coordinates.
+- Calculate directional zones.
+- Calculate room areas.
+- Calculate centroids.
+- Position furniture.
+- Validate furniture clearances.
+- Generate modified SVG plans.
+- Export CAD-compatible geometry.
+
+Never use an LLM alone to calculate exact geometry or room dimensions.
+
+Use deterministic geometry algorithms and let AI interpret and explain their results.
+
+### Data architecture
+
+Use a proper persistent database for:
+
+- Users.
+- Projects.
+- Drawings.
+- Spatial entities.
+- Room information.
+- Vastu rules.
+- Rule sources.
+- Analysis results.
+- Remedies.
+- Furniture layouts.
+- Reports.
+- Revision history.
+
+Use a retrieval-augmented knowledge system (RAG) for Vastu knowledge.
+
+The knowledge base must contain traceable source references rather than relying entirely on the model's general training.
+
+### Security
+
+- Secure authentication.
+- Project-level permissions.
+- Secure file storage.
+- API keys stored server-side.
+- No exposed Gemini API keys.
+- Private project data.
+- File validation.
+- Database backups.
+- Error logging.
+
+---
+
+# 18. VASTU KNOWLEDGE ACCURACY AND VALIDATION
+
+This platform must not hallucinate Vastu rules.
+
+Implement the following:
+
+- Maintain a structured rule database.
+- Identify the source of each rule.
+- Identify which Vastu tradition it belongs to.
+- Distinguish widely accepted rules from disputed interpretations.
+- Distinguish traditional beliefs from modern architectural advice.
+- Show confidence levels.
+- Identify missing information.
+- Ask for clarification when necessary.
+- Avoid making guaranteed claims about health, wealth, relationships or success.
+- Never confuse compass direction with drawing orientation.
+- Never claim a plan is fully compliant if important information is missing.
+
+Where structural, electrical, plumbing, fire safety, accessibility or building regulations are involved, preserve professional safety requirements.
+
+Vastu suggestions must never override building codes, structural stability or practical usability.
+
+---
+
+# 19. ADVANCED FEATURES TO MAKE THIS WORLD-CLASS
+
+Include these additional features:
+
+### A. AI Vastu Plan Optimiser
+
+Allow users to set priorities:
+
+- Maximum Vastu alignment.
+- Minimum construction changes.
+- Maximum usable carpet area.
+- Better furniture circulation.
+- Better natural lighting.
+- Better ventilation.
+- Lower modification cost.
+
+The optimiser should generate multiple alternatives and explain trade-offs.
+
+### B. Multi-property comparison
+
+Compare two or more properties based on their Vastu assessments.
+
+### C. Plot selection consultant
+
+Upload multiple plots and compare:
+
+- Plot shapes.
+- Directions.
+- Roads.
+- Entrances.
+- Slopes.
+- Surroundings.
+- Potential building layouts.
+
+### D. Vastu-aware architectural design
+
+Generate preliminary spatial planning alternatives from user requirements, plot geometry and Vastu preferences.
+
+### E. Furniture library
+
+Create a reusable library of furniture blocks with real dimensions and configurable sizes.
+
+### F. Multi-floor intelligence
+
+Understand relationships between every floor and generate a combined building assessment.
+
+### G. AI visual consultant
+
+Allow users to upload photographs of existing rooms, kitchens, entrances, gardens and buildings for contextual assessment.
+
+### H. Voice interaction
+
+Allow users to speak instructions and interact with the Vastu AI.
+
+### I. Client consultancy mode
+
+Generate branded reports and presentations for professional Vastu consultants and architects.
+
+### J. Vastu learning centre
+
+Create an educational knowledge centre with searchable rules, diagrams, references and explanations.
+
+---
+
+# 20. DEVELOPMENT PRIORITIES AND QUALITY REQUIREMENTS
+
+Build this as a genuine production-oriented application, not just a visual demonstration.
+
+Prioritise implementation in the following order:
+
+**Phase 1 — Core platform**
+- Premium interface.
+- User authentication.
+- Project management.
+- Central AI brain.
+- Vastu knowledge database.
+- AI conversation.
+
+**Phase 2 — Drawing intelligence**
+- DWG/DXF/SVG/PDF upload.
+- North detection and correction.
+- Drawing viewer.
+- Room detection.
+- Geometric analysis.
+- Directional zoning.
+- Brahmasthan identification.
+
+**Phase 3 — Vastu intelligence**
+- Site analysis.
+- Building analysis.
+- Room analysis.
+- Directional rules.
+- Defect identification.
+- Three-option remedy generation.
+
+**Phase 4 — Design generation**
+- Furniture layouts.
+- Kitchen planning.
+- Room planning.
+- Landscape planning.
+- Colour studio.
+- Material recommendations.
+
+**Phase 5 — Professional deliverables**
+- Reports.
+- Charts.
+- Annotated plans.
+- Before-and-after comparisons.
+- CAD exports.
+
+**Phase 6 — Advanced intelligence**
+- Multi-floor analysis.
+- Hospitality and commercial planning.
+- Plan optimisation.
+- Multiple property comparison.
+- Client consultancy tools.
+
+For every phase, implement, test and validate functionality before proceeding.
+
+Do not claim a feature is complete just because its interface exists.
+
+Create real end-to-end workflows, meaningful loading and error states, persistent data and working interactions.
+
+---
+
+# 21. FINAL EXPECTATION
+
+I want an application that can genuinely compete with the best Vastu consultancy services in the world.
+
+A user should be able to upload a real architectural DWG or SVG, identify its north direction, and have the application automatically:
+
+1. Understand the architectural plan.
+2. Identify all rooms and spaces.
+3. Calculate the directional zones.
+4. Identify the Brahmasthan.
+5. Analyse the entire property.
+6. Analyse every room.
+7. Identify Vastu concerns.
+8. Explain every concern.
+9. Generate three practical remedies.
+10. Create alternative furniture layouts.
+11. Recommend colours and materials.
+12. Analyse the landscape.
+13. Compare design alternatives.
+14. Generate professional Vastu charts.
+15. Produce a comprehensive final report.
+
+The user should also be able to converse naturally with the AI, challenge its analysis, correct mistakes, request alternative layouts and refine the design until satisfied.
+
+**The most important requirement: THE AI MUST UNDERSTAND, THINK, ANALYSE, GENERATE AND ACT. IT MUST NOT BE A TEXT-ONLY CHATBOT.**
+
+Build a connected intelligence platform where Vastu knowledge, architectural geometry, interior planning, furniture generation, landscape planning and remedy optimisation all work together through one central AI brain.
+
+The final result should feel like an entirely new category of software: an intelligent architectural Vastu consultancy and design platform, not another generic Vastu application.

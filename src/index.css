@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Espresso Walnut, Travertine Plaster & Kiln Terracotta Palette */
+    --studio-deep: #110E0C;
+    --studio-canvas: #161210;
+    --studio-surface: #1F1916;
+    --studio-surface-2: #28201C;
+    --studio-rule: rgba(247, 242, 236, 0.10);
+    --studio-rule-copper: rgba(200, 100, 70, 0.34);
+
+    --studio-ivory: #F7F2EC;
+    --studio-travertine: #C9BEB3;
+    --studio-muted: #93867B;
+    --studio-copper: #C86446;
+    --studio-copper-glow: #DF8565;
+    --studio-copper-deep: #A64E35;
+    --studio-mineral: #78A0AD;
+    --studio-sand: #D4A373;
+    --studio-oxblood: #C45B54;
+
+    /* Warm Travertine Folio Sheet Tokens */
+    --folio-paper: #F6F1EA;
+    --folio-white: #FCF9F4;
+    --folio-border: #E0D7CA;
+    --folio-ink: #221B17;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--studio-canvas);
+    color: var(--studio-ivory);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display, .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tactile 35mm Cinema Grain Overlay */
+.cinema-grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+/* Slow Architectural Cinema Animations */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hearthGlowPulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes vastuEnergyFlow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vastuSolarDrift {
+  0%, 100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes blueprintReveal {
+  from {
+    stroke-dashoffset: 320;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-candle-glow {
+  animation: hearthGlowPulse 5.4s ease-in-out infinite;
+}
+
+.animate-energy-flow {
+  animation: vastuEnergyFlow 2.6s linear infinite;
+}
+
+.animate-energy-flow-slow {
+  animation: vastuEnergyFlow 4.2s linear infinite;
+}
+
+.animate-solar-drift {
+  animation: vastuSolarDrift 5.5s ease-in-out infinite;
+}
+
+.animate-blueprint-draw {
+  stroke-dasharray: 320;
+  animation: blueprintReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-candle-glow,
+  .animate-energy-flow,
+  .animate-energy-flow-slow,
+  .animate-solar-drift,
+  .animate-blueprint-draw {
+    animation: none !important;
+  }
+}
+
+/* Smoked Walnut Panels */
+.olivar-panel {
+  background: #1F1916;
+  border: 1px solid rgba(247, 242, 236, 0.095);
+  color: #F7F2EC;
+  box-shadow: 0 26px 64px -38px rgba(0, 0, 0, 0.9);
+}
+
+/* Interactive Arched Architectural Doorway / Window (Movie-Advent × Krupowies) */
+.advent-window {
+  position: relative;
+  background: #1D1714;
+  border: 1px solid rgba(247, 242, 236, 0.11);
+  transition: border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.advent-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 96%,
+    rgba(223, 133, 101, 0.28),
+    rgba(200, 100, 70, 0.07) 48%,
+    transparent 76%
+  );
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.advent-window:hover {
+  border-color: rgba(223, 133, 101, 0.62);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px -22px rgba(200, 100, 70, 0.35);
+}
+
+.advent-window:hover::after {
+  opacity: 1;
+}
+
+/* Warm Travertine Paper Folio Sheet over the Dark Walnut Studio Table */
+.folio-sheet {
+  background: #F6F1EA;
+  color: #221B17;
+  border: 1px solid rgba(247, 242, 236, 0.14);
+  box-shadow: 0 32px 84px -38px rgba(0, 0, 0, 0.88);
+}
+
+.atelier-card {
+  background: #FCF9F4;
+  border: 1px solid #E0D7CA;
+  color: #221B17;
+  box-shadow: 0 1px 2px rgba(22, 18, 16, 0.05);
+}
+
+/* Refined Espresso & Copper Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 100, 70, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 133, 101, 0.56);
+}
+
+.atelier-rail-scroll::-webkit-scrollbar-thumb {
+  background: rgba(200, 100, 70, 0.24);
+}
+.atelier-rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 133, 101, 0.52);
+}
+
+/* Warm Travertine Architectural Drafting Grid */
+.cad-grid-bg {
+  background-color: #FCF9F4;
+  background-image:
+    linear-gradient(to right, rgba(39, 32, 28, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 32, 28, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(200, 100, 70, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 100, 70, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+/* Smoked Espresso & Copper Blueprint Drafting Plate */
+.cad-plate-dark,
+.kinetic-grid-dark {
+  background-color: #14100E;
+  background-image:
+    linear-gradient(to right, rgba(223, 133, 101, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 133, 101, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(223, 133, 101, 0.105) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 133, 101, 0.105) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+.studio-light-surface {
+  background-color: #FCF9F4;
+  color: #221B17;
+}
+
+/* Print stylesheet — crisp white paper + dark ink */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .folio-sheet,
+  .olivar-panel,
+  .atelier-card {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border-color: #E0D7CA !important;
+    box-shadow: none !important;
+  }
+
+  aside,
+  header,
+  .cinema-grain,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .print-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .boq-quotation-overlay {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .boq-quotation-sheet {
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sthapati",
+  "description": "AI-powered architectural Vastu consultancy and spatial planning platform combining deterministic CAD/SVG/DXF geometry, 8/16-zone Vastu Shastra analysis, three-option remedies, furniture layout generation, colour & material intelligence, and professional reporting.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

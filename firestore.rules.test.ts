@@ -1,0 +1,178 @@
+/**
+ * Security Rules Verification Specification for Sthapati Firestore Rules.
+ * Covers all 12 Dirty Dozen adversarial payloads from security_spec.md.
+ */
+
+export interface SecurityTestCase {
+  id: number;
+  name: string;
+  operation: 'get' | 'list' | 'create' | 'update' | 'delete';
+  path: string;
+  actorUid: string | null;
+  emailVerified: boolean;
+  payload?: Record<string, unknown>;
+  expected: 'PERMISSION_DENIED' | 'ALLOWED';
+  enforcingGate: string;
+}
+
+export const DIRTY_DOZEN_TESTS: SecurityTestCase[] = [
+  {
+    id: 1,
+    name: 'Identity Spoofing on Project Create',
+    operation: 'create',
+    path: '/projects/proj_1',
+    actorUid: 'attacker_uid',
+    emailVerified: true,
+    payload: { ownerId: 'victim_uid', name: 'Spoofed' },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'isValidProject -> data.ownerId == request.auth.uid',
+  },
+  {
+    id: 2,
+    name: 'PII Blanket Read on Users',
+    operation: 'get',
+    path: '/users/victim_uid',
+    actorUid: 'attacker_uid',
+    emailVerified: true,
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'isOwner(userId)',
+  },
+  {
+    id: 3,
+    name: 'Shadow Field Injection on Project Update',
+    operation: 'update',
+    path: '/projects/proj_1',
+    actorUid: 'owner_uid',
+    emailVerified: true,
+    payload: { isVerified: true },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'affectedKeys().hasOnly(...) && isValidProject(incoming())',
+  },
+  {
+    id: 4,
+    name: 'Unverified Email Write',
+    operation: 'create',
+    path: '/projects/proj_2',
+    actorUid: 'unverified_uid',
+    emailVerified: false,
+    payload: { ownerId: 'unverified_uid', name: 'Test' },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'isVerifiedUser()',
+  },
+  {
+    id: 5,
+    name: 'Document ID Poisoning',
+    operation: 'create',
+    path: '/projects/invalid$id!with*bad#chars',
+    actorUid: 'owner_uid',
+    emailVerified: true,
+    payload: { ownerId: 'owner_uid', name: 'Bad ID' },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'isValidId(projectId)',
+  },
+  {
+    id: 6,
+    name: 'Client Timestamp Forgery',
+    operation: 'create',
+    path: '/projects/proj_3',
+    actorUid: 'owner_uid',
+    emailVerified: true,
+    payload: { ownerId: 'owner_uid', createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'incoming().createdAt == request.time',
+  },
+  {
+    id: 7,
+    name: 'Immutable Owner Mutation',
+    operation: 'update',
+    path: '/projects/proj_1',
+    actorUid: 'owner_uid',
+    emailVerified: true,
+    payload: { ownerId: 'other_uid' },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'incoming().ownerId == existing().ownerId',
+  },
+  {
+    id: 8,
+    name: 'Orphaned Revision Create',
+    operation: 'create',
+    path: '/projects/missing_proj/revisions/rev_1',
+    actorUid: 'owner_uid',
+    emailVerified: true,
+    payload: { ownerId: 'owner_uid', projectId: 'missing_proj', label: 'v1' },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'isProjectOwner(projectId) via get() Master Gate',
+  },
+  {
+    id: 9,
+    name: 'Cross-Tenant Subcollection Read',
+    operation: 'get',
+    path: '/projects/victim_proj/messages/msg_1',
+    actorUid: 'attacker_uid',
+    emailVerified: true,
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'isProjectOwner(projectId)',
+  },
+  {
+    id: 10,
+    name: 'Array Exhaustion Attack on Constraints',
+    operation: 'update',
+    path: '/projects/proj_1',
+    actorUid: 'owner_uid',
+    emailVerified: true,
+    payload: { constraints: new Array(100).fill('x') },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'data.constraints.size() <= 40',
+  },
+  {
+    id: 11,
+    name: 'Value Poisoning on Project Name',
+    operation: 'update',
+    path: '/projects/proj_1',
+    actorUid: 'owner_uid',
+    emailVerified: true,
+    payload: { name: 'A'.repeat(400) },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'data.name is string && data.name.size() <= 160',
+  },
+  {
+    id: 12,
+    name: 'Blanket List Scraping on Projects',
+    operation: 'list',
+    path: '/projects',
+    actorUid: 'attacker_uid',
+    emailVerified: true,
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid',
+  },
+  {
+    id: 13,
+    name: 'Blanket List Scraping on SharedReviews',
+    operation: 'list',
+    path: '/sharedReviews',
+    actorUid: 'attacker_uid',
+    emailVerified: true,
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid',
+  },
+  {
+    id: 14,
+    name: 'Revoked Share Comment Injection',
+    operation: 'create',
+    path: '/sharedReviews/shr_revoked_token_123456789/comments/c_1',
+    actorUid: null,
+    emailVerified: false,
+    payload: {
+      shareToken: 'shr_revoked_token_123456789',
+      authorName: 'Client',
+      authorRole: 'client',
+      floorId: 'f0',
+      xPct: 50,
+      yPct: 50,
+      message: 'Pinned comment after revocation',
+      pinStatus: 'open',
+    },
+    expected: 'PERMISSION_DENIED',
+    enforcingGate: 'isActiveSharedReview(shareToken)',
+  },
+];

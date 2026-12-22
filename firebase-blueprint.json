@@ -1,0 +1,401 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private consultant or architect profile and default studio preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "firmName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "architectTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "councilRegNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "studioContactLine": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "whiteLabelPdf": {
+          "type": "boolean"
+        },
+        "defaultSchool": {
+          "type": "string",
+          "enum": [
+            "traditional_vastu_shastra",
+            "classical_texts",
+            "modern_residential",
+            "regional_practices",
+            "contemporary_architectural"
+          ]
+        },
+        "brandAccent": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "defaultSchool", "createdAt", "updatedAt"]
+    },
+    "VastuProject": {
+      "title": "VastuProject",
+      "description": "An architectural Vastu consultancy project with spatial plan geometry, analysis, remedies, furniture layouts, and settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["residential", "multi_storey", "commercial", "hospitality", "institutional"]
+        },
+        "propertyType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "plotAreaSqFt": {
+          "type": "number"
+        },
+        "builtUpAreaSqFt": {
+          "type": "number"
+        },
+        "floorCount": {
+          "type": "number"
+        },
+        "northAngleDeg": {
+          "type": "number"
+        },
+        "northConfirmed": {
+          "type": "boolean"
+        },
+        "vastuSchool": {
+          "type": "string",
+          "enum": [
+            "traditional_vastu_shastra",
+            "classical_texts",
+            "modern_residential",
+            "regional_practices",
+            "contemporary_architectural"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "in_review", "analyzed", "finalized"]
+        },
+        "siteData": {
+          "type": "object"
+        },
+        "buildingData": {
+          "type": "object"
+        },
+        "landscapeData": {
+          "type": "object"
+        },
+        "floors": {
+          "type": "array"
+        },
+        "constraints": {
+          "type": "array"
+        },
+        "selectedRemedies": {
+          "type": "array"
+        },
+        "colourSelections": {
+          "type": "object"
+        },
+        "analysisSummary": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "propertyType",
+        "northAngleDeg",
+        "northConfirmed",
+        "vastuSchool",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectRevision": {
+      "title": "ProjectRevision",
+      "description": "Immutable version snapshot of a Vastu project for undo, restore, and before/after comparison.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "overallScore": {
+          "type": "number"
+        },
+        "northAngleDeg": {
+          "type": "number"
+        },
+        "snapshot": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "label", "overallScore", "northAngleDeg", "snapshot", "createdAt"]
+    },
+    "ConsultantMessage": {
+      "title": "ConsultantMessage",
+      "description": "Persistent conversation message between user and Vastu Intelligence Engine within a project.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "actionsApplied": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "role", "content", "createdAt"]
+    },
+    "SharedReview": {
+      "title": "SharedReview",
+      "description": "Public-by-secret-token client review snapshot with pinned floorplan inspection (zero user PII).",
+      "type": "object",
+      "properties": {
+        "shareToken": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "propertyType": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 160 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "firmName": { "type": "string", "maxLength": 160 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "allowClientComments": { "type": "boolean" },
+        "northAngleDeg": { "type": "number" },
+        "overallScore": { "type": "number" },
+        "projectedScore": { "type": "number" },
+        "brahmasthanClearPct": { "type": "number" },
+        "floors": { "type": "array" },
+        "concernsSummary": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shareToken",
+        "ownerId",
+        "projectId",
+        "projectName",
+        "status",
+        "allowClientComments",
+        "northAngleDeg",
+        "overallScore",
+        "floors",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedReviewComment": {
+      "title": "SharedReviewComment",
+      "description": "Pinned spatial comment on a shared client review floorplan.",
+      "type": "object",
+      "properties": {
+        "shareToken": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["client", "architect"] },
+        "floorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "roomName": { "type": "string", "maxLength": 120 },
+        "xPct": { "type": "number" },
+        "yPct": { "type": "number" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "pinStatus": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shareToken",
+        "authorName",
+        "authorRole",
+        "floorId",
+        "xPct",
+        "yPct",
+        "message",
+        "pinStatus",
+        "createdAt"
+      ]
+    },
+    "StudioLibraryItem": {
+      "title": "StudioLibraryItem",
+      "description": "Reusable owner-isolated custom furniture templates and named CAD block definitions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemKind": {
+          "type": "string",
+          "enum": ["furniture", "block"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "itemKind", "name", "category", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user studio profiles and consultancy preferences."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/VastuProject" },
+      "description": "User-owned Vastu consultancy projects including spatial drawings, rooms, furniture, remedies, and analysis."
+    },
+    "/projects/{projectId}/revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/ProjectRevision" },
+      "description": "Version snapshots of a project for restore and before-and-after comparison."
+    },
+    "/projects/{projectId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConsultantMessage" },
+      "description": "Project-scoped AI Vastu Consultant dialogue and applied action logs."
+    },
+    "/sharedReviews/{shareToken}": {
+      "schema": { "$ref": "#/entities/SharedReview" },
+      "description": "Secret-token shared client review snapshots with read-only presentation metrics and spatial geometry."
+    },
+    "/sharedReviews/{shareToken}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SharedReviewComment" },
+      "description": "Live pinned spatial comments left by clients or architects on a shared review."
+    },
+    "/users/{userId}/studioLibrary/{itemId}": {
+      "schema": { "$ref": "#/entities/StudioLibraryItem" },
+      "description": "Owner-isolated reusable custom furniture templates and named CAD blocks."
+    }
+  }
+}
